@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Bot Generator - Ultimate Bot Panel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header with Discord Link -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Minecraft Bot Generator</span>
+            </div>
+            <a href="https://discord.gg/FTwZEAjzJS" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i>
+                <span>Join Discord</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Welcome Screen -->
+        <div class="screen welcome-screen active" id="screen-welcome">
+            <div class="welcome-content">
+                <div class="splash-box">
+                    <div class="splash-header">
+                        <h1 class="splash-title">⚡ MINECRAFT BOT GENERATOR ⚡</h1>
+                        <p class="splash-subtitle">Ultimate Bot Panel</p>
+                    </div>
+                    <div class="splash-divider"></div>
+                    <div class="splash-body">
+                        <p class="welcome-text">Welcome to the ultimate Minecraft Bot creation experience!</p>
+                        <p class="welcome-description">Create, configure, and deploy your custom Minecraft bot in just a few simple steps. Unlock premium features and join our thriving community.</p>
+                        
+                        <div class="welcome-features">
+                            <div class="feature-item">
+                                <i class="fas fa-robot"></i>
+                                <span>Easy Setup</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Custom Config</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-lightning-bolt"></i>
+                                <span>Instant Deploy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="splash-footer">
+                        <button class="btn btn-primary btn-large" onclick="nextScreen()">
+                            START CREATING <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1: Bot Name -->
+        <div class="screen step-screen" id="screen-step1">
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-number">STEP 1 / 5</span>
+                    <h2>Name Your Bot</h2>
+                </div>
+                
+                <div class="step-content">
+                    <div class="input-group">
+                        <label for="bot-name">What do you want to name your bot?</label>
+                        <input 
+                            type="text" 
+                            id="bot-name" 
+                            class="input-field" 
+                            placeholder="e.g., MyCoolBot, SurvivalHelper..."
+                            maxlength="32"
+                        >
+                        <div class="char-count">
+                            <span id="char-count">0</span> / 32
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn btn-secondary" onclick="previousScreen()">
+                        <i class="fas fa-arrow-left"></i> BACK
+                    </button>
+                    <button class="btn btn-primary" onclick="validateAndNext(1)">
+                        NEXT <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Minecraft Version -->
+        <div class="screen step-screen" id="screen-step2">
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-number">STEP 2 / 5</span>
+                    <h2>Select Minecraft Version</h2>
+                </div>
+                
+                <div class="step-content">
+                    <div class="input-group">
+                        <label for="mc-version">Choose your Minecraft version:</label>
+                        <select id="mc-version" class="select-field">
+                            <option value="">-- Select Version --</option>
+                            <option value="1.20">1.20</option>
+                            <option value="1.21.11">1.21.11</option>
+                            <option value="1.26">1.26</option>
+                        </select>
+                    </div>
+
+                    <div class="version-info">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Select the Minecraft version your bot will run on. Your bot will be optimized for this version.</p>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn btn-secondary" onclick="previousScreen()">
+                        <i class="fas fa-arrow-left"></i> BACK
+                    </button>
+                    <button class="btn btn-primary" onclick="validateAndNext(2)">
+                        NEXT <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Server Password -->
+        <div class="screen step-screen" id="screen-step3">
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-number">STEP 3 / 5</span>
+                    <h2>Server Authentication</h2>
+                </div>
+                
+                <div class="step-content">
+                    <div class="input-group">
+                        <label for="server-password">Server Password (If required for auth/login)</label>
+                        <input 
+                            type="password" 
+                            id="server-password" 
+                            class="input-field" 
+                            placeholder="Enter server password (optional)"
+                        >
+                        <div class="password-toggle">
+                            <input type="checkbox" id="show-password" onchange="togglePasswordVisibility()">
+                            <label for="show-password">Show Password</label>
+                        </div>
+                    </div>
+
+                    <div class="auth-info">
+                        <i class="fas fa-lock"></i>
+                        <p>Your server password is encrypted and secure. Leave blank if your server doesn't require authentication.</p>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn btn-secondary" onclick="previousScreen()">
+                        <i class="fas fa-arrow-left"></i> BACK
+                    </button>
+                    <div class="footer-buttons">
+                        <button class="btn btn-skip" onclick="skipAndNext(3)">
+                            SKIP
+                        </button>
+                        <button class="btn btn-primary" onclick="validateAndNext(3)">
+                            NEXT <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: YouTube Verification -->
+        <div class="screen step-screen" id="screen-step4">
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-number">STEP 4 / 5</span>
+                    <h2>YouTube Verification Gate</h2>
+                </div>
+                
+                <div class="step-content">
+                    <div class="verification-box">
+                        <div class="lock-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Premium Access Required</h3>
+                        <p>To unlock your bot deployment, please complete the following:</p>
+
+                        <div class="verification-tasks">
+                            <div class="task-item" id="task-subscribe">
+                                <div class="task-checkbox">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="task-details">
+                                    <p class="task-title">Subscribe to our Channel</p>
+                                    <p class="task-desc">Join our community of 1000+ bot creators</p>
+                                </div>
+                                <button class="btn btn-action" onclick="window.open('https://www.youtube.com/@JustArixen/videos', '_blank'); markTaskComplete('subscribe')">
+                                    <i class="fab fa-youtube"></i> SUBSCRIBE
+                                </button>
+                            </div>
+
+                            <div class="task-item" id="task-like">
+                                <div class="task-checkbox">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="task-details">
+                                    <p class="task-title">Like the Featured Video</p>
+                                    <p class="task-desc">Show your support with a like!</p>
+                                </div>
+                                <button class="btn btn-action" onclick="window.open('https://www.youtube.com/watch?v=b0MNmo40yL4', '_blank'); markTaskComplete('like')">
+                                    <i class="fas fa-thumbs-up"></i> LIKE VIDEO
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="verification-note">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>Tip: Open the links in new tabs and come back to verify. Click the verify button once you've completed both tasks!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn btn-secondary" onclick="previousScreen()">
+                        <i class="fas fa-arrow-left"></i> BACK
+                    </button>
+                    <button class="btn btn-primary" id="verify-btn" onclick="validateAndNext(4)" disabled>
+                        <i class="fas fa-check"></i> VERIFY & CONTINUE
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Screen: Deployment -->
+        <div class="screen final-screen" id="screen-final">
+            <div class="final-container">
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span>Bot Deployment Terminal</span>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="terminal-line initial-text">
+                            <span class="prompt">$</span>
+                            <span id="status-text">Initializing bot deployment...</span>
+                        </div>
+                        <div class="loading-animation" id="loading-anim">
+                            <div class="loader"></div>
+                        </div>
+                        <div class="terminal-lines" id="terminal-lines"></div>
+                    </div>
+                </div>
+
+                <div class="success-message hidden" id="success-msg">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>🎉 Success!</h2>
+                    <p id="success-text">Your bot has successfully joined the server!</p>
+                    <div class="bot-info-final">
+                        <p><strong>Bot Name:</strong> <span id="final-bot-name"></span></p>
+                        <p><strong>Version:</strong> <span id="final-version"></span></p>
+                        <p><strong>Status:</strong> <span class="status-online">ONLINE</span></p>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="resetAndRestart()">
+                        CREATE ANOTHER BOT <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator" id="step-indicator">
+        <div class="step-dots">
+            <div class="dot" onclick="goToScreen(0)"></div>
+            <div class="dot" onclick="goToScreen(1)"></div>
+            <div class="dot" onclick="goToScreen(2)"></div>
+            <div class="dot" onclick="goToScreen(3)"></div>
+            <div class="dot" onclick="goToScreen(4)"></div>
+            <div class="dot" onclick="goToScreen(5)"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
